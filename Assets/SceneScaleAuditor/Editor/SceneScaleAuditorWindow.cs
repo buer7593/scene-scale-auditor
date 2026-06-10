@@ -77,6 +77,8 @@ namespace SceneScaleAuditor.Editor
             DrawApiStatus();
             DrawApiSettings();
             EditorGUILayout.Space(8f);
+            DrawMobilePerformanceReference();
+            EditorGUILayout.Space(8f);
             DrawArtworkSection();
             EditorGUILayout.Space(8f);
             DrawCompositionSection();
@@ -108,6 +110,24 @@ namespace SceneScaleAuditor.Editor
                 EditorPrefs.SetString(ApiBaseUrlPrefsKey, apiBaseUrl);
                 EditorPrefs.SetString(ApiModelPrefsKey, apiModel);
                 EditorPrefs.SetString(ApiKeyPrefsKey, apiKey);
+            }
+        }
+
+        private static void DrawMobilePerformanceReference()
+        {
+            EditorGUILayout.LabelField("手机端空场景性能参考", EditorStyles.boldLabel);
+            EditorGUILayout.HelpBox(
+                "以下数值用于不加角色、不加战斗特效、不加战斗 UI 的空场景 / 静态场景参考。最终压力仍以真机 Profiler 和 Game Stats 当前视图为准。",
+                MessageType.Info);
+
+            // 给制作同学快速对照用，只保留最常用的几项预算，不在工具里展开过长说明。
+            using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
+            {
+                EditorGUILayout.LabelField("低端安卓：可见 Tris 5-10 万；Batches 建议 150 以下；SetPass 建议 30 以下。");
+                EditorGUILayout.LabelField("中端机：可见 Tris 10-20 万；Batches 建议 200 以下；SetPass 30-60 可接受。");
+                EditorGUILayout.LabelField("表现型副本：可见 Tris 20-30 万需谨慎；Batches 200-300 要重点观察。");
+                EditorGUILayout.LabelField("勾边会让 Stats 里的 Tris 接近翻倍，背景、地面、墙体和大量重复道具优先关实时勾边。");
+                EditorGUILayout.LabelField("灯光建议：1 盏主方向光以内；实时阴影 0-1 盏；Point Light 尽量 Baked；Reflection Probe 优先 256-512 且 Baked。");
             }
         }
 
