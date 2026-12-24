@@ -51,6 +51,16 @@ namespace SceneScaleAuditor.Editor
             GetWindow<SceneScaleAuditorWindow>(WindowTitle);
         }
 
+        internal static SceneScaleAuditorWindow CreateEmbedded()
+        {
+            return CreateInstance<SceneScaleAuditorWindow>();
+        }
+
+        internal void DrawEmbeddedGUI()
+        {
+            OnGUI();
+        }
+
         private void OnEnable()
         {
             apiBaseUrl = EditorPrefs.GetString(ApiBaseUrlPrefsKey, "https://api.vibefree.top");
